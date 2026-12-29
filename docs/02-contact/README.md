@@ -29,8 +29,11 @@ Then add to `src/app.js`: `app.use('/api/contact', contactRouter)`.
 
 ## Steps
 
-**02.1** `validate`, `limitRequests`, the contact module, tests.
-Commit: `Save contact messages with validation and rate limits`
+**S02.1** `validate`, `limitRequests`, with tests. Commit: `add request validation and rate limits`
+
+**S02.2** `deliverySchema`, contact `validation` and `model`. Commit: `add contact message model and rules`
+
+**S02.3** Contact `service`, `controller`, `route`, with tests. Commit: `save each contact message once`
 
 ## How to test
 

@@ -16,9 +16,11 @@
 
 ## Steps
 
-**05.1** Commit: `Send real email through Resend`
+**S05.1** Commit: `send real email through resend`
 
-**05.2** Fix what the security list shows. Commit: say what was fixed.
+**S05.2** Commit: `add script to build database indexes`
+
+**S05.3** Fix what the security list shows. One commit per fix, named after the fix.
 
 ## How to test
 

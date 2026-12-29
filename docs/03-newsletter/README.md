@@ -20,9 +20,11 @@ Then add to `src/app.js`: `app.use('/api/newsletter', newsletterRouter)`.
 
 ## Steps
 
-**03.1** Tokens with `jose`, with tests. Commit: `Add signed links for newsletter emails`
+**S03.1** Tokens with `jose`, with tests. Commit: `add signed links for newsletter emails`
 
-**03.2** The newsletter module. Commit: `Add newsletter signup with email confirmation`
+**S03.2** Subscribe. Commit: `let visitors subscribe without showing who is on the list`
+
+**S03.3** Confirm and unsubscribe. Commit: `confirm and stop subscriptions with signed links`
 
 ## How to test
 

@@ -19,11 +19,13 @@
 | `src/module/email/sendEmail.js` | Picks console or Resend |
 | `src/module/email/worker.js` | Claim, send, retry |
 
-`server.js` starts the worker after the database is connected, and stops it on shutdown.
+`index.js` starts the worker after the database is connected, and stops it on shutdown.
 
 ## Steps
 
-**04.1** Commit: `Send emails in the background with retries`
+**S04.1** Templates and console sending. Commit: `add contact and confirm email texts`
+
+**S04.2** Worker. Commit: `send waiting emails in the background with retries`
 
 ## How to test
 

@@ -4,7 +4,7 @@
 **Read first:** [architecture](../architecture.md).
 **Needs:** a MongoDB Atlas connection string, kept only in `.env`.
 
-The owner writes this step by hand. An agent must look at what exists before adding anything.
+Packages and scripts are already installed. Look at what exists before adding anything, and do not install again.
 
 ## Order to write the files
 
@@ -21,7 +21,7 @@ Each file needs only the ones above it.
 | 7 | `src/middleware/checkInternalKey.js` | Refuses calls without our key |
 | 8 | `src/middleware/errorHandler.js` | One shape for every bad answer |
 | 9 | `src/app.js` | Puts the parts together, in order |
-| 10 | `server.js` | Connects, then starts listening |
+| 10 | `index.js` | Connects, then starts listening |
 | 11 | `eslint.config.js`, `vitest.config.js`, `tests/app.test.js` | Checks |
 
 ## Commands
@@ -29,7 +29,7 @@ Each file needs only the ones above it.
 In `afridly-server`:
 
 ```bash
-npm pkg set main=server.js scripts.dev="node --watch server.js" scripts.start="node server.js"
+npm pkg set main=index.js scripts.dev="node --watch index.js" scripts.start="node index.js"
 mkdir -p src/config src/middleware src/module src/utils tests
 ```
 
@@ -217,7 +217,7 @@ app.use(errorHandler)
 export default app
 ```
 
-`server.js`
+`index.js`
 
 ```js
 import app from './src/app.js'
@@ -305,9 +305,13 @@ test('answers 400 for broken JSON', async () => {
 
 ## Steps
 
-**01.1** Docs only. Commit: `Add project docs`
+**S01.1** `.env.example`, `src/config/env.js`, `eslint.config.js`. Commit: `check env values when the server starts`
 
-**01.2** The files above. Commit: `Set up the server with health check and error handling`
+**S01.2** `src/utils/logger.js`, `src/config/db.js`. Commit: `connect mongoose and add logging`
+
+**S01.3** The other `utils` and `middleware` files, `src/app.js`, `index.js`. Commit: `add express app with key check and shared error responses`
+
+**S01.4** `vitest.config.js`, `tests/app.test.js`. Commit: `test the health route, key check and errors`
 
 ## How to test
 

@@ -39,7 +39,7 @@ Modular: one folder per feature. Same shape as the owner's CaterPro server.
 
 ```text
 afridly-server/
-├── server.js                    # connect to the database, start listening
+├── index.js                    # connect to the database, start listening
 ├── docs/                        # one folder per step
 ├── tests/
 └── src/
