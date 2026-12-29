@@ -1,4 +1,7 @@
 import { randomUUID } from 'node:crypto'
+import { env } from '../../config/env.js'
+import { AppError } from '../../utils/AppError.js'
+import { readToken } from '../../utils/tokens.js'
 import { Subscriber } from './model.js'
 
 const DUPLICATE_KEY = 11000
@@ -30,4 +33,33 @@ export async function subscribe({ email, website }) {
     // The address exists but may not ask now: it is active, or it asked less than 10 minutes ago.
     if (error?.code !== DUPLICATE_KEY) throw error
   }
+}
+
+const invalidToken = () => new AppError(400, 'INVALID_TOKEN', 'This link no longer works.')
+
+export async function confirmSubscription({ token }) {
+  const requestId = await readToken(token, 'confirm', env.TOKEN_SECRET)
+  if (!requestId) throw invalidToken()
+
+  const { matchedCount } = await Subscriber.updateOne(
+    { requestId, status: 'pending' },
+    // Without removing expiresAt, MongoDB would delete an active subscriber.
+    { $set: { status: 'active', confirmedAt: new Date() }, $unset: { expiresAt: 1 } },
+  )
+  if (matchedCount > 0) return
+
+  // Pressing the button again is fine. A stopped, replaced or deleted request is not.
+  const isActive = await Subscriber.exists({ requestId, status: 'active' })
+  if (!isActive) throw invalidToken()
+}
+
+export async function unsubscribe({ token }) {
+  const id = await readToken(token, 'unsubscribe', env.TOKEN_SECRET)
+  if (!id) throw invalidToken()
+
+  // No match means already unsubscribed or deleted. For the visitor both are done.
+  await Subscriber.updateOne(
+    { _id: id, status: { $in: ['pending', 'active'] } },
+    { $set: { status: 'unsubscribed', unsubscribedAt: new Date() }, $unset: { expiresAt: 1 } },
+  )
 }

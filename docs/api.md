@@ -84,6 +84,10 @@ Body: `token`. Success: 200 `data: { "status": "active" }`.
 | `active` | 200, nothing changes |
 | `unsubscribed`, or not found | 400 `INVALID_TOKEN` |
 
+The confirm link carries the `requestId` of one request. A newer request gets a new `requestId`, so the link in an older email stops working: 400 `INVALID_TOKEN`. The link in the newest email works.
+
+For both token routes, a missing or empty `token` is 400 `VALIDATION_ERROR` with `fields.token`: "This link no longer works."
+
 ## `POST /api/newsletter/unsubscribe`
 
 Body: `token`. Success: 200 `data: { "status": "unsubscribed" }`. Works from any state and can be repeated. A valid token whose record was deleted also gets 200. This token never expires.
