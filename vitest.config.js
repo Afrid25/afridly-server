@@ -8,6 +8,11 @@ export default defineConfig({
       SITE_URL: 'http://localhost:3000',
       INTERNAL_API_KEY: 'test-key-test-key-test-key-test-key',
       TOKEN_SECRET: 'test-secret-test-secret-test-secret',
+      EMAIL_MODE: 'console',
+      CONTACT_TO: 'owner@example.com',
+      // Set here too, so tests never read these two from .env.
+      MAIL_FROM: '',
+      RESEND_API_KEY: '',
     },
   },
 })
