@@ -1,0 +1,46 @@
+{
+  "name": "afridly-server",
+  "version": "1.0.0",
+  "description": "This afridly server side where we will create api keys and connect mongodb ",
+  "homepage": "https://github.com/Afrid25/afridly-server#readme",
+  "bugs": {
+    "url": "https://github.com/Afrid25/afridly-server/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Afrid25/afridly-server.git"
+  },
+  "license": "ISC",
+  "author": "Afrid",
+  "type": "module",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "dev": "node --watch index.js",
+    "start": "node index.js",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "jose": "^6.3.1",
+    "mongoose": "^9.13.7",
+    "pino": "^10.4.0",
+    "resend": "^6.51.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "mongodb-memory-server": "^12.1.0",
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.2"
+  }
+}
