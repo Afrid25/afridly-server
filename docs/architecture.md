@@ -50,7 +50,7 @@ afridly-server/
     │   ├── contact/             # route, controller, service, model, validation
     │   ├── newsletter/          # route, controller, service, model, validation
     │   └── email/               # templates, sendEmail, worker
-    └── utils/                   # AppError, sendSuccess, logger, tokens, deliverySchema
+    └── utils/                   # AppError, sendSuccess, logger, tokens, emailField, deliverySchema
 ```
 
 A request walks through a module in this order:

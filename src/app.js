@@ -6,6 +6,7 @@ import { env } from './config/env.js'
 import { checkInternalKey } from './middleware/checkInternalKey.js'
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js'
 import { contactRouter } from './module/contact/route.js'
+import { newsletterRouter } from './module/newsletter/route.js'
 import { AppError } from './utils/AppError.js'
 import { sendSuccess } from './utils/sendSuccess.js'
 
@@ -26,6 +27,7 @@ app.use(express.json({ limit: '20kb' }))
 
 // Modules are added here, one line each.
 app.use('/api/contact', contactRouter)
+app.use('/api/newsletter', newsletterRouter)
 
 app.use(notFoundHandler)
 app.use(errorHandler)

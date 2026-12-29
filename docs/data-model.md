@@ -42,7 +42,7 @@ Indexes: `submissionId` unique; `delivery.status` + `delivery.nextAttemptAt`; `e
 | `expiresAt` | date, only while `pending` | 7 days after the last request |
 | `createdAt` | date | |
 
-Indexes: `email` unique; `delivery.status` + `delivery.nextAttemptAt`; `expiresAt` TTL.
+Indexes: `email` unique; `requestId` unique (confirm searches by it); `delivery.status` + `delivery.nextAttemptAt`; `expiresAt` TTL.
 
 ```text
 (none) > pending > active > unsubscribed > pending ...
