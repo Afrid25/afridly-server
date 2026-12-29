@@ -1,12 +1,31 @@
 import { randomUUID } from 'node:crypto'
 import { env } from '../../config/env.js'
 import { AppError } from '../../utils/AppError.js'
-import { readToken } from '../../utils/tokens.js'
+import { createToken, readToken } from '../../utils/tokens.js'
+import { buildConfirmEmail } from '../email/templates.js'
+import { addEmailQueue, wakeWorker } from '../email/worker.js'
 import { Subscriber } from './model.js'
 
 const DUPLICATE_KEY = 11000
 const RESEND_WAIT_MS = 10 * 60 * 1000
 const PENDING_KEPT_MS = 7 * 24 * 60 * 60 * 1000
+
+async function createConfirmEmail({ _id, email, requestId }) {
+  const confirmToken = await createToken('confirm', requestId, env.TOKEN_SECRET, '48h')
+  const unsubscribeToken = await createToken('unsubscribe', String(_id), env.TOKEN_SECRET)
+
+  return {
+    ...buildConfirmEmail({
+      to: email,
+      confirmLink: `${env.SITE_URL}/newsletter/confirm?token=${confirmToken}`,
+      unsubscribeLink: `${env.SITE_URL}/newsletter/unsubscribe?token=${unsubscribeToken}`,
+    }),
+    idempotencyKey: `confirm/${requestId}`,
+  }
+}
+
+// Only while pending, so unsubscribing also cancels an email that is still waiting.
+addEmailQueue({ Model: Subscriber, filter: { status: 'pending' }, buildEmail: createConfirmEmail })
 
 // Returns nothing on purpose: the answer must not show who is on the list.
 export async function subscribe({ email, website }) {
@@ -29,6 +48,7 @@ export async function subscribe({ email, website }) {
 
   try {
     await Subscriber.updateOne(mayAskAgain, { $set: newRequest }, { upsert: true })
+    wakeWorker()
   } catch (error) {
     // The address exists but may not ask now: it is active, or it asked less than 10 minutes ago.
     if (error?.code !== DUPLICATE_KEY) throw error

@@ -66,7 +66,7 @@ A request walks through a module in this order:
 Rules:
 
 - A new feature is a new folder in `module/` and one line in `app.js`.
-- A module uses another module only through its `service.js`.
+- A module uses another module only through its `service.js`. The `email` module has no service: use `templates.js` and `worker.js`.
 - Something used by two or more modules goes to `utils/` or `middleware/`.
 - Functions stay under 50 lines. Split a file when it does two jobs.
 - Style: no semicolons, single quotes, named exports.
@@ -90,6 +90,8 @@ Runs inside the server process: once right after a save, and every 60 seconds. I
 2. Send with an idempotency key, so a repeated try does not send twice: `contact/<id>` or `confirm/<requestId>`.
 3. Success: `sent`. Failure: back to `pending` and wait 1 min, 5 min, 30 min, 2 h, 12 h.
 4. After the 6th failed try: `failed`, and log an error with the record ID.
+
+Each module adds its own records with `addEmailQueue` in its `service.js`, so the worker does not know the modules. Subscribers are taken only while `pending`: unsubscribing cancels a waiting email, but not one being sent.
 
 The visitor's answer never waits for email. The server must be always on (turn off app sleeping on Railway), or waiting emails are delayed.
 
