@@ -7,6 +7,7 @@ const schema = z.object({
   MONGODB_URI: z.string().min(1),
   SITE_URL: z.url().transform((value) => new URL(value).origin),
   INTERNAL_API_KEY: z.string().min(32),
+  TOKEN_SECRET: z.string().min(32),
 })
 
 const result = schema.safeParse(process.env)
